@@ -323,13 +323,15 @@ class _PublishScreenState extends State<PublishScreen> {
       appBar: AppBar(
         automaticallyImplyLeading: false,
         elevation: 0,
-        backgroundColor: AppColors.primary,
+        backgroundColor: AppColors.background,
+        surfaceTintColor: Colors.transparent,
         title: const Text(
-          'Publier une annonce',
+          'Déposer une annonce',
           style: TextStyle(
-            color: Colors.white,
-            fontWeight: FontWeight.bold,
-            fontSize: 19,
+            color: AppColors.primary,
+            fontWeight: FontWeight.w800,
+            fontSize: 21,
+            letterSpacing: -0.4,
           ),
         ),
         centerTitle: false,
