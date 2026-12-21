@@ -200,10 +200,15 @@ class _EditAnnouncementScreenState extends State<EditAnnouncementScreen> {
       appBar: AppBar(
         title: const Text(
           'Modifier mon annonce',
-          style: TextStyle(color: Colors.white),
+          style: TextStyle(
+            color: AppColors.primary,
+            fontWeight: FontWeight.w800,
+            letterSpacing: -0.3,
+          ),
         ),
-        backgroundColor: AppColors.primary,
-        iconTheme: const IconThemeData(color: Colors.white),
+        backgroundColor: AppColors.background,
+        surfaceTintColor: Colors.transparent,
+        iconTheme: const IconThemeData(color: AppColors.primary),
       ),
       body: Form(
         key: _formKey,
