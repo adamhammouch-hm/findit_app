@@ -1,0 +1,788 @@
+
+import 'dart:convert';
+
+import 'package:flutter/material.dart';
+import 'package:cloud_firestore/cloud_firestore.dart';
+
+import '../utils/app_colors.dart';
+import '../widgets/bottom_nav_bar.dart';
+import 'search_screen.dart';
+import 'publish_screen.dart';
+import 'item_details_screen.dart';
+import 'profile_screen.dart';
+
+class HomeScreen extends StatefulWidget {
+  const HomeScreen({super.key});
+
+  @override
+  State<HomeScreen> createState() => _HomeScreenState();
+}
+
+class _HomeScreenState extends State<HomeScreen> {
+  int selectedIndex = 0;
+  int selectedCategory = 0;
+
+  final List<String> categories = [
+    'Tout',
+    'Téléphones',
+    'Documents',
+    'Clés',
+    'Vêtements',
+    'Sacs',
+    'Animaux',
+    'Autres',
+  ];
+
+  IconData _getIcon(String category) {
+    switch (category) {
+      case 'Téléphones':
+        return Icons.phone_android;
+      case 'Documents':
+        return Icons.description_outlined;
+      case 'Clés':
+        return Icons.key;
+      case 'Vêtements':
+        return Icons.checkroom;
+      case 'Sacs':
+        return Icons.backpack_outlined;
+      case 'Animaux':
+        return Icons.pets;
+      default:
+        return Icons.inventory_2_outlined;
+    }
+  }
+
+  String _formatDate(dynamic value) {
+    if (value == null || value is! Timestamp) {
+      return 'Date inconnue';
+    }
+
+    final difference = DateTime.now().difference(value.toDate());
+
+    if (difference.inMinutes < 1) return 'À l’instant';
+    if (difference.inHours < 1) {
+      return 'Il y a ${difference.inMinutes} min';
+    }
+    if (difference.inDays == 0) return 'Aujourd’hui';
+    if (difference.inDays == 1) return 'Hier';
+
+    return 'Il y a ${difference.inDays} jours';
+  }
+
+  void _onNavigationTap(int index) {
+    setState(() {
+      selectedIndex = index;
+    });
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    return Scaffold(
+      backgroundColor: AppColors.background,
+      body: SafeArea(
+        child: selectedIndex == 0
+            ? _buildHome()
+            : selectedIndex == 1
+            ? const SearchScreen()
+            : selectedIndex == 2
+            ? const PublishScreen()
+            : const ProfileScreen(),
+      ),
+      bottomNavigationBar: BottomNavBar(
+        currentIndex: selectedIndex,
+        onTap: _onNavigationTap,
+      ),
+    );
+  }
+
+  Widget _buildHome() {
+    return CustomScrollView(
+      physics: const BouncingScrollPhysics(),
+      slivers: [
+        SliverToBoxAdapter(
+          child: Padding(
+            padding: const EdgeInsets.fromLTRB(20, 18, 20, 10),
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                // En-tête
+                Row(
+                  children: [
+                    Container(
+                      padding: const EdgeInsets.all(11),
+                      decoration: BoxDecoration(
+                        gradient: const LinearGradient(
+                          colors: [
+                            AppColors.primary,
+                            AppColors.secondary,
+                          ],
+                        ),
+                        borderRadius: BorderRadius.circular(15),
+                        boxShadow: [
+                          BoxShadow(
+                            color: AppColors.primary.withValues(alpha: 0.2),
+                            blurRadius: 10,
+                            offset: const Offset(0, 4),
+                          ),
+                        ],
+                      ),
+                      child: const Icon(
+                        Icons.search,
+                        color: Colors.white,
+                        size: 26,
+                      ),
+                    ),
+                    const SizedBox(width: 11),
+                    const Text(
+                      'FindIt',
+                      style: TextStyle(
+                        fontSize: 27,
+                        fontWeight: FontWeight.bold,
+                        color: AppColors.primary,
+                        letterSpacing: 0.5,
+                      ),
+                    ),
+                    const Spacer(),
+                    IconButton(
+                      onPressed: () {
+                        setState(() {
+                          selectedIndex = 3;
+                        });
+                      },
+                      style: IconButton.styleFrom(
+                        backgroundColor: Colors.white,
+                        padding: const EdgeInsets.all(11),
+                      ),
+                      icon: const Icon(
+                        Icons.person_outline,
+                        color: AppColors.primary,
+                        size: 25,
+                      ),
+                    ),
+                  ],
+                ),
+
+                const SizedBox(height: 27),
+
+                const Text(
+                  'Bonjour ! 👋',
+                  style: TextStyle(
+                    fontSize: 25,
+                    fontWeight: FontWeight.bold,
+                    color: AppColors.text,
+                  ),
+                ),
+
+                const SizedBox(height: 7),
+
+                const Text(
+                  'Retrouvez ce que vous avez perdu ou aidez quelqu’un à retrouver son objet.',
+                  style: TextStyle(
+                    fontSize: 13,
+                    height: 1.5,
+                    color: AppColors.grey,
+                  ),
+                ),
+
+                const SizedBox(height: 20),
+
+                // Barre de recherche
+                GestureDetector(
+                  onTap: () {
+                    setState(() {
+                      selectedIndex = 1;
+                    });
+                  },
+                  child: Container(
+                    padding: const EdgeInsets.symmetric(
+                      horizontal: 16,
+                      vertical: 16,
+                    ),
+                    decoration: BoxDecoration(
+                      color: Colors.white,
+                      borderRadius: BorderRadius.circular(17),
+                      border: Border.all(color: AppColors.border),
+                      boxShadow: [
+                        BoxShadow(
+                          color: Colors.black.withValues(alpha: 0.035),
+                          blurRadius: 12,
+                          offset: const Offset(0, 4),
+                        ),
+                      ],
+                    ),
+                    child: const Row(
+                      children: [
+                        Icon(Icons.search, color: AppColors.secondary),
+                        SizedBox(width: 12),
+                        Expanded(
+                          child: Text(
+                            'Rechercher un objet...',
+                            style: TextStyle(
+                              color: AppColors.grey,
+                              fontSize: 14,
+                            ),
+                          ),
+                        ),
+                        Icon(
+                          Icons.tune,
+                          color: AppColors.primary,
+                        ),
+                      ],
+                    ),
+                  ),
+                ),
+
+                const SizedBox(height: 22),
+
+                // Bannière de publication
+                Container(
+                  width: double.infinity,
+                  padding: const EdgeInsets.all(20),
+                  decoration: BoxDecoration(
+                    gradient: const LinearGradient(
+                      begin: Alignment.topLeft,
+                      end: Alignment.bottomRight,
+                      colors: [
+                        AppColors.primary,
+                        AppColors.secondary,
+                      ],
+                    ),
+                    borderRadius: BorderRadius.circular(22),
+                    boxShadow: [
+                      BoxShadow(
+                        color: AppColors.primary.withValues(alpha: 0.2),
+                        blurRadius: 15,
+                        offset: const Offset(0, 7),
+                      ),
+                    ],
+                  ),
+                  child: Row(
+                    children: [
+                      Expanded(
+                        child: Column(
+                          crossAxisAlignment: CrossAxisAlignment.start,
+                          children: [
+                            const Text(
+                              'Vous avez trouvé un objet ?',
+                              style: TextStyle(
+                                color: Colors.white,
+                                fontSize: 17,
+                                fontWeight: FontWeight.bold,
+                              ),
+                            ),
+                            const SizedBox(height: 8),
+                            Text(
+                              'Publiez une annonce et aidez son propriétaire à le retrouver.',
+                              style: TextStyle(
+                                color: Colors.white.withValues(alpha: 0.85),
+                                fontSize: 12,
+                                height: 1.5,
+                              ),
+                            ),
+                            const SizedBox(height: 15),
+                            ElevatedButton.icon(
+                              onPressed: () {
+                                setState(() {
+                                  selectedIndex = 2;
+                                });
+                              },
+                              style: ElevatedButton.styleFrom(
+                                backgroundColor: AppColors.accent,
+                                foregroundColor: Colors.white,
+                                elevation: 0,
+                                padding: const EdgeInsets.symmetric(
+                                  horizontal: 14,
+                                  vertical: 10,
+                                ),
+                                shape: RoundedRectangleBorder(
+                                  borderRadius: BorderRadius.circular(12),
+                                ),
+                              ),
+                              icon: const Icon(Icons.add, size: 18),
+                              label: const Text(
+                                'Publier',
+                                style: TextStyle(
+                                  fontWeight: FontWeight.bold,
+                                ),
+                              ),
+                            ),
+                          ],
+                        ),
+                      ),
+                      const SizedBox(width: 8),
+                      Container(
+                        padding: const EdgeInsets.all(15),
+                        decoration: BoxDecoration(
+                          color: Colors.white.withValues(alpha: 0.13),
+                          shape: BoxShape.circle,
+                        ),
+                        child: const Icon(
+                          Icons.volunteer_activism_outlined,
+                          color: Colors.white,
+                          size: 42,
+                        ),
+                      ),
+                    ],
+                  ),
+                ),
+
+                const SizedBox(height: 27),
+
+                // Catégories
+                const Text(
+                  'Catégories',
+                  style: TextStyle(
+                    fontSize: 19,
+                    fontWeight: FontWeight.bold,
+                    color: AppColors.text,
+                  ),
+                ),
+
+                const SizedBox(height: 13),
+
+                SizedBox(
+                  height: 82,
+                  child: ListView.separated(
+                    scrollDirection: Axis.horizontal,
+                    itemCount: categories.length,
+                    separatorBuilder: (_, __) =>
+                    const SizedBox(width: 11),
+                    itemBuilder: (context, index) {
+                      final isSelected = selectedCategory == index;
+                      final category = categories[index];
+
+                      final icon = category == 'Tout'
+                          ? Icons.grid_view_rounded
+                          : _getIcon(category);
+
+                      return GestureDetector(
+                        onTap: () {
+                          setState(() {
+                            selectedCategory = index;
+                          });
+                        },
+                        child: AnimatedContainer(
+                          duration: const Duration(milliseconds: 200),
+                          width: 76,
+                          padding: const EdgeInsets.symmetric(vertical: 9),
+                          decoration: BoxDecoration(
+                            color: isSelected
+                                ? AppColors.primary
+                                : Colors.white,
+                            borderRadius: BorderRadius.circular(15),
+                            border: Border.all(
+                              color: isSelected
+                                  ? AppColors.primary
+                                  : AppColors.border,
+                            ),
+                          ),
+                          child: Column(
+                            mainAxisAlignment: MainAxisAlignment.center,
+                            children: [
+                              Icon(
+                                icon,
+                                size: 23,
+                                color: isSelected
+                                    ? Colors.white
+                                    : AppColors.secondary,
+                              ),
+                              const SizedBox(height: 6),
+                              Text(
+                                category,
+                                maxLines: 1,
+                                overflow: TextOverflow.ellipsis,
+                                style: TextStyle(
+                                  fontSize: 9,
+                                  fontWeight: FontWeight.w600,
+                                  color: isSelected
+                                      ? Colors.white
+                                      : AppColors.text,
+                                ),
+                              ),
+                            ],
+                          ),
+                        ),
+                      );
+                    },
+                  ),
+                ),
+
+                const SizedBox(height: 27),
+
+                // Titre des annonces
+                Row(
+                  children: [
+                    const Expanded(
+                      child: Text(
+                        'Annonces récentes',
+                        style: TextStyle(
+                          fontSize: 19,
+                          fontWeight: FontWeight.bold,
+                          color: AppColors.text,
+                        ),
+                      ),
+                    ),
+                    TextButton(
+                      onPressed: () {
+                        setState(() {
+                          selectedIndex = 1;
+                        });
+                      },
+                      child: const Text(
+                        'Voir tout',
+                        style: TextStyle(
+                          color: AppColors.secondary,
+                          fontWeight: FontWeight.w600,
+                          fontSize: 12,
+                        ),
+                      ),
+                    ),
+                  ],
+                ),
+
+                const Text(
+                  'Découvrez les derniers objets signalés.',
+                  style: TextStyle(
+                    fontSize: 12,
+                    color: AppColors.grey,
+                  ),
+                ),
+
+                const SizedBox(height: 14),
+              ],
+            ),
+          ),
+        ),
+
+        // Annonces Firestore
+        StreamBuilder<QuerySnapshot<Map<String, dynamic>>>(
+          stream: FirebaseFirestore.instance
+              .collection('announcements')
+              .orderBy('createdAt', descending: true)
+              .snapshots(),
+          builder: (context, snapshot) {
+            if (snapshot.hasError) {
+              return const SliverToBoxAdapter(
+                child: Padding(
+                  padding: EdgeInsets.all(25),
+                  child: Center(
+                    child: Text(
+                      'Impossible de charger les annonces.',
+                      style: TextStyle(color: AppColors.grey),
+                    ),
+                  ),
+                ),
+              );
+            }
+
+            if (snapshot.connectionState == ConnectionState.waiting) {
+              return const SliverToBoxAdapter(
+                child: Padding(
+                  padding: EdgeInsets.all(35),
+                  child: Center(
+                    child: CircularProgressIndicator(
+                      color: AppColors.primary,
+                    ),
+                  ),
+                ),
+              );
+            }
+
+            final documents = snapshot.data?.docs ?? [];
+
+            final filteredDocuments = documents.where((doc) {
+              if (selectedCategory == 0) return true;
+
+              final data = doc.data();
+
+              return (data['category']?.toString() ?? '') ==
+                  categories[selectedCategory];
+            }).toList();
+
+            if (filteredDocuments.isEmpty) {
+              return SliverToBoxAdapter(
+                child: Container(
+                  margin: const EdgeInsets.fromLTRB(20, 10, 20, 25),
+                  padding: const EdgeInsets.all(28),
+                  decoration: BoxDecoration(
+                    color: Colors.white,
+                    borderRadius: BorderRadius.circular(20),
+                    border: Border.all(color: AppColors.border),
+                  ),
+                  child: Column(
+                    children: [
+                      Container(
+                        padding: const EdgeInsets.all(17),
+                        decoration: const BoxDecoration(
+                          color: AppColors.background,
+                          shape: BoxShape.circle,
+                        ),
+                        child: const Icon(
+                          Icons.inventory_2_outlined,
+                          size: 38,
+                          color: AppColors.secondary,
+                        ),
+                      ),
+                      const SizedBox(height: 13),
+                      const Text(
+                        'Aucune annonce pour le moment',
+                        textAlign: TextAlign.center,
+                        style: TextStyle(
+                          fontWeight: FontWeight.bold,
+                          color: AppColors.text,
+                          fontSize: 15,
+                        ),
+                      ),
+                      const SizedBox(height: 7),
+                      const Text(
+                        'Soyez le premier à publier une annonce !',
+                        textAlign: TextAlign.center,
+                        style: TextStyle(
+                          color: AppColors.grey,
+                          fontSize: 12,
+                        ),
+                      ),
+                    ],
+                  ),
+                ),
+              );
+            }
+
+            return SliverPadding(
+              padding: const EdgeInsets.fromLTRB(20, 0, 20, 25),
+              sliver: SliverList(
+                delegate: SliverChildBuilderDelegate(
+                      (context, index) {
+                    final data = filteredDocuments[index].data();
+
+                    final title =
+                        data['title']?.toString() ?? 'Sans titre';
+                    final description =
+                        data['description']?.toString() ?? '';
+                    final type =
+                        data['type']?.toString() ?? 'Perdu';
+                    final category =
+                        data['category']?.toString() ?? 'Autres';
+                    final city =
+                        data['city']?.toString() ?? 'Ville inconnue';
+                    final location =
+                        data['location']?.toString() ?? '';
+                    final photoBase64 =
+                    data['photoBase64']?.toString();
+                    final phone =
+                        data['phone']?.toString() ?? '';
+                    final date = _formatDate(data['createdAt']);
+
+                    final typeColor = type == 'Trouvé'
+                        ? AppColors.found
+                        : AppColors.lost;
+
+                    Widget itemImage;
+
+                    if (photoBase64 != null &&
+                        photoBase64.isNotEmpty) {
+                      try {
+                        itemImage = Image.memory(
+                          base64Decode(photoBase64),
+                          width: 105,
+                          height: 112,
+                          fit: BoxFit.cover,
+                          errorBuilder: (_, __, ___) {
+                            return Icon(
+                              _getIcon(category),
+                              size: 35,
+                              color: AppColors.secondary,
+                            );
+                          },
+                        );
+                      } catch (_) {
+                        itemImage = Icon(
+                          _getIcon(category),
+                          size: 35,
+                          color: AppColors.secondary,
+                        );
+                      }
+                    } else {
+                      itemImage = Icon(
+                        _getIcon(category),
+                        size: 35,
+                        color: AppColors.secondary,
+                      );
+                    }
+
+                    return GestureDetector(
+                      onTap: () {
+                        Navigator.push(
+                          context,
+                          MaterialPageRoute(
+                            builder: (context) => ItemDetailsScreen(
+                              title: title,
+                              type: type,
+                              category: category,
+                              location: '$location, $city',
+                              date: date,
+                              description: description,
+                              icon: _getIcon(category),
+                              typeColor: typeColor,
+                              photoBase64: photoBase64,
+                              phone: phone,
+                            ),
+                          ),
+                        );
+                      },
+                      child: Container(
+                        margin: const EdgeInsets.only(bottom: 14),
+                        decoration: BoxDecoration(
+                          color: Colors.white,
+                          borderRadius: BorderRadius.circular(19),
+                          border: Border.all(color: AppColors.border),
+                          boxShadow: [
+                            BoxShadow(
+                              color: Colors.black.withValues(alpha: 0.025),
+                              blurRadius: 10,
+                              offset: const Offset(0, 3),
+                            ),
+                          ],
+                        ),
+                        child: Row(
+                          children: [
+                            ClipRRect(
+                              borderRadius: const BorderRadius.only(
+                                topLeft: Radius.circular(18),
+                                bottomLeft: Radius.circular(18),
+                              ),
+                              child: Container(
+                                width: 105,
+                                height: 112,
+                                color: AppColors.background,
+                                child: itemImage,
+                              ),
+                            ),
+
+                            Expanded(
+                              child: Padding(
+                                padding: const EdgeInsets.symmetric(
+                                  horizontal: 13,
+                                  vertical: 12,
+                                ),
+                                child: Column(
+                                  crossAxisAlignment:
+                                  CrossAxisAlignment.start,
+                                  children: [
+                                    Row(
+                                      children: [
+                                        Container(
+                                          padding:
+                                          const EdgeInsets.symmetric(
+                                            horizontal: 9,
+                                            vertical: 5,
+                                          ),
+                                          decoration: BoxDecoration(
+                                            color: typeColor.withValues(
+                                              alpha: 0.12,
+                                            ),
+                                            borderRadius:
+                                            BorderRadius.circular(20),
+                                          ),
+                                          child: Text(
+                                            type,
+                                            style: TextStyle(
+                                              color: typeColor,
+                                              fontSize: 10,
+                                              fontWeight: FontWeight.bold,
+                                            ),
+                                          ),
+                                        ),
+                                        const Spacer(),
+                                        Flexible(
+                                          child: Text(
+                                            date,
+                                            maxLines: 1,
+                                            overflow: TextOverflow.ellipsis,
+                                            style: const TextStyle(
+                                              color: AppColors.grey,
+                                              fontSize: 9,
+                                            ),
+                                          ),
+                                        ),
+                                      ],
+                                    ),
+                                    const SizedBox(height: 10),
+                                    Text(
+                                      title,
+                                      maxLines: 1,
+                                      overflow: TextOverflow.ellipsis,
+                                      style: const TextStyle(
+                                        fontWeight: FontWeight.bold,
+                                        fontSize: 14,
+                                        color: AppColors.text,
+                                      ),
+                                    ),
+                                    const SizedBox(height: 7),
+                                    Row(
+                                      children: [
+                                        const Icon(
+                                          Icons.location_on_outlined,
+                                          size: 14,
+                                          color: AppColors.secondary,
+                                        ),
+                                        const SizedBox(width: 4),
+                                        Expanded(
+                                          child: Text(
+                                            city,
+                                            maxLines: 1,
+                                            overflow: TextOverflow.ellipsis,
+                                            style: const TextStyle(
+                                              color: AppColors.grey,
+                                              fontSize: 11,
+                                            ),
+                                          ),
+                                        ),
+                                      ],
+                                    ),
+                                    const SizedBox(height: 5),
+                                    Row(
+                                      children: [
+                                        Icon(
+                                          _getIcon(category),
+                                          size: 13,
+                                          color: AppColors.grey,
+                                        ),
+                                        const SizedBox(width: 5),
+                                        Expanded(
+                                          child: Text(
+                                            category,
+                                            maxLines: 1,
+                                            overflow: TextOverflow.ellipsis,
+                                            style: const TextStyle(
+                                              color: AppColors.grey,
+                                              fontSize: 10,
+                                            ),
+                                          ),
+                                        ),
+                                        const Icon(
+                                          Icons.arrow_forward_ios,
+                                          size: 12,
+                                          color: AppColors.secondary,
+                                        ),
+                                      ],
+                                    ),
+                                  ],
+                                ),
+                              ),
+                            ),
+                          ],
+                        ),
+                      ),
+                    );
+                  },
+                  childCount: filteredDocuments.length,
+                ),
+              ),
+            );
+          },
+        ),
+      ],
+    );
+  }
+}
