@@ -404,25 +404,50 @@ class _HomeScreenState extends State<HomeScreen> {
                                   ? AppColors.primary
                                   : AppColors.border,
                             ),
+                            boxShadow: isSelected
+                                ? [
+                                    BoxShadow(
+                                      color: AppColors.primary.withValues(alpha: 0.16),
+                                      blurRadius: 13,
+                                      offset: const Offset(0, 5),
+                                    ),
+                                  ]
+                                : [
+                                    BoxShadow(
+                                      color: AppColors.primary.withValues(alpha: 0.025),
+                                      blurRadius: 8,
+                                      offset: const Offset(0, 3),
+                                    ),
+                                  ],
                           ),
                           child: Column(
                             mainAxisAlignment: MainAxisAlignment.center,
                             children: [
-                              Icon(
-                                icon,
-                                size: 23,
-                                color: isSelected
-                                    ? Colors.white
-                                    : AppColors.secondary,
+                              Container(
+                                width: 36,
+                                height: 36,
+                                decoration: BoxDecoration(
+                                  color: isSelected
+                                      ? Colors.white.withValues(alpha: 0.13)
+                                      : AppColors.blueMist,
+                                  borderRadius: BorderRadius.circular(12),
+                                ),
+                                child: Icon(
+                                  icon,
+                                  size: 20,
+                                  color: isSelected
+                                      ? Colors.white
+                                      : AppColors.secondary,
+                                ),
                               ),
-                              const SizedBox(height: 6),
+                              const SizedBox(height: 7),
                               Text(
                                 category,
                                 maxLines: 1,
                                 overflow: TextOverflow.ellipsis,
                                 style: TextStyle(
-                                  fontSize: 9,
-                                  fontWeight: FontWeight.w600,
+                                  fontSize: 10,
+                                  fontWeight: FontWeight.w700,
                                   color: isSelected
                                       ? Colors.white
                                       : AppColors.text,
@@ -678,8 +703,8 @@ class _HomeScreenState extends State<HomeScreen> {
                           children: [
                             ClipRRect(
                               borderRadius: const BorderRadius.only(
-                                topLeft: Radius.circular(21),
-                                bottomLeft: Radius.circular(21),
+                                topLeft: Radius.circular(23),
+                                bottomLeft: Radius.circular(23),
                               ),
                               child: Container(
                                 width: 128,
