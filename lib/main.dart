@@ -39,6 +39,44 @@ class FindItApp extends StatelessWidget {
         colorScheme: colorScheme,
         scaffoldBackgroundColor: AppColors.background,
         fontFamily: 'Roboto',
+        textTheme: const TextTheme(
+          displaySmall: TextStyle(
+            color: AppColors.primary,
+            fontSize: 34,
+            height: 1.08,
+            fontWeight: FontWeight.w800,
+            letterSpacing: -1.1,
+          ),
+          headlineSmall: TextStyle(
+            color: AppColors.primary,
+            fontSize: 25,
+            height: 1.15,
+            fontWeight: FontWeight.w800,
+            letterSpacing: -0.7,
+          ),
+          titleLarge: TextStyle(
+            color: AppColors.text,
+            fontSize: 19,
+            fontWeight: FontWeight.w800,
+            letterSpacing: -0.35,
+          ),
+          titleMedium: TextStyle(
+            color: AppColors.text,
+            fontSize: 15,
+            fontWeight: FontWeight.w700,
+          ),
+          bodyLarge: TextStyle(
+            color: AppColors.text,
+            fontSize: 15,
+            height: 1.5,
+          ),
+          bodyMedium: TextStyle(
+            color: AppColors.grey,
+            fontSize: 13,
+            height: 1.5,
+          ),
+        ),
+        splashFactory: InkSparkle.splashFactory,
         appBarTheme: const AppBarTheme(
           backgroundColor: AppColors.background,
           foregroundColor: AppColors.primary,
@@ -62,7 +100,7 @@ class FindItApp extends StatelessWidget {
           hintStyle: const TextStyle(color: AppColors.grey),
           prefixIconColor: AppColors.secondary,
           border: OutlineInputBorder(
-            borderRadius: BorderRadius.circular(16),
+            borderRadius: BorderRadius.circular(18),
             borderSide: const BorderSide(color: AppColors.border),
           ),
           enabledBorder: OutlineInputBorder(
@@ -93,7 +131,7 @@ class FindItApp extends StatelessWidget {
           elevation: 0,
           margin: EdgeInsets.zero,
           shape: RoundedRectangleBorder(
-            borderRadius: BorderRadius.circular(22),
+            borderRadius: BorderRadius.circular(24),
             side: const BorderSide(color: AppColors.border),
           ),
         ),
@@ -103,6 +141,29 @@ class FindItApp extends StatelessWidget {
           contentTextStyle: const TextStyle(color: Colors.white),
           shape: RoundedRectangleBorder(
             borderRadius: BorderRadius.circular(14),
+          ),
+        ),
+        elevatedButtonTheme: ElevatedButtonThemeData(
+          style: ElevatedButton.styleFrom(
+            elevation: 0,
+            minimumSize: const Size(48, 52),
+            shape: RoundedRectangleBorder(
+              borderRadius: BorderRadius.circular(16),
+            ),
+            textStyle: const TextStyle(
+              fontSize: 14,
+              fontWeight: FontWeight.w700,
+              letterSpacing: 0.1,
+            ),
+          ),
+        ),
+        outlinedButtonTheme: OutlinedButtonThemeData(
+          style: OutlinedButton.styleFrom(
+            minimumSize: const Size(48, 48),
+            shape: RoundedRectangleBorder(
+              borderRadius: BorderRadius.circular(15),
+            ),
+            side: const BorderSide(color: AppColors.border),
           ),
         ),
         progressIndicatorTheme: const ProgressIndicatorThemeData(
