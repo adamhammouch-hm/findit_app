@@ -88,8 +88,8 @@ class _SearchScreenState extends State<SearchScreen> {
       try {
         return Image.memory(
           base64Decode(photoBase64),
-          width: 105,
-          height: 115,
+          width: 120,
+          height: 132,
           fit: BoxFit.cover,
           errorBuilder: (_, __, ___) {
             return _buildPlaceholder(category);
@@ -131,14 +131,16 @@ class _SearchScreenState extends State<SearchScreen> {
     return Scaffold(
       backgroundColor: AppColors.background,
       appBar: AppBar(
-        backgroundColor: Colors.white,
+        backgroundColor: AppColors.background,
+        surfaceTintColor: Colors.transparent,
         elevation: 0,
         centerTitle: false,
         title: const Text(
-          'Rechercher',
+          'Explorer les annonces',
           style: TextStyle(
-            fontWeight: FontWeight.bold,
-            fontSize: 23,
+            fontWeight: FontWeight.w800,
+            fontSize: 22,
+            letterSpacing: -0.5,
             color: AppColors.primary,
           ),
         ),
@@ -148,16 +150,17 @@ class _SearchScreenState extends State<SearchScreen> {
           // Zone de recherche et filtres
           Container(
             width: double.infinity,
-            color: Colors.white,
-            padding: const EdgeInsets.fromLTRB(20, 10, 20, 20),
+            color: AppColors.white,
+            padding: const EdgeInsets.fromLTRB(20, 12, 20, 22),
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
                 Container(
                   decoration: BoxDecoration(
                     color: AppColors.background,
-                    borderRadius: BorderRadius.circular(16),
+                    borderRadius: BorderRadius.circular(20),
                     border: Border.all(color: AppColors.border),
+                    boxShadow: [BoxShadow(color: AppColors.primary.withValues(alpha: 0.035), blurRadius: 14, offset: const Offset(0, 5))],
                   ),
                   child: TextField(
                     controller: _searchController,
@@ -450,8 +453,9 @@ class _SearchScreenState extends State<SearchScreen> {
                           child: Text(
                             'Résultats de recherche',
                             style: TextStyle(
-                              fontSize: 16,
-                              fontWeight: FontWeight.bold,
+                              fontSize: 17,
+                              letterSpacing: -0.25,
+                              fontWeight: FontWeight.w800,
                               color: AppColors.text,
                             ),
                           ),
@@ -530,7 +534,7 @@ class _SearchScreenState extends State<SearchScreen> {
                           margin: const EdgeInsets.only(bottom: 14),
                           decoration: BoxDecoration(
                             color: Colors.white,
-                            borderRadius: BorderRadius.circular(19),
+                            borderRadius: BorderRadius.circular(24),
                             border: Border.all(
                               color: AppColors.border,
                             ),
@@ -548,12 +552,12 @@ class _SearchScreenState extends State<SearchScreen> {
                             children: [
                               ClipRRect(
                                 borderRadius: const BorderRadius.only(
-                                  topLeft: Radius.circular(18),
-                                  bottomLeft: Radius.circular(18),
+                                  topLeft: Radius.circular(23),
+                                  bottomLeft: Radius.circular(23),
                                 ),
                                 child: Container(
-                                  width: 105,
-                                  height: 115,
+                                  width: 120,
+                                  height: 132,
                                   color: AppColors.background,
                                   child: _buildPhoto(
                                     photoBase64,
@@ -620,8 +624,9 @@ class _SearchScreenState extends State<SearchScreen> {
                                         maxLines: 1,
                                         overflow: TextOverflow.ellipsis,
                                         style: const TextStyle(
-                                          fontSize: 14,
-                                          fontWeight: FontWeight.bold,
+                                          fontSize: 15,
+                                          letterSpacing: -0.2,
+                                          fontWeight: FontWeight.w800,
                                           color: AppColors.text,
                                         ),
                                       ),

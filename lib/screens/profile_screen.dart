@@ -230,7 +230,7 @@ class ProfileScreen extends StatelessWidget {
 
     return Container(
       width: double.infinity,
-      padding: const EdgeInsets.fromLTRB(20, 25, 20, 28),
+      padding: const EdgeInsets.fromLTRB(20, 30, 20, 32),
       decoration: const BoxDecoration(
         gradient: LinearGradient(
           colors: [
@@ -274,8 +274,9 @@ class ProfileScreen extends StatelessWidget {
             displayName,
             style: const TextStyle(
               color: Colors.white,
-              fontSize: 22,
-              fontWeight: FontWeight.bold,
+              fontSize: 24,
+              letterSpacing: -0.5,
+              fontWeight: FontWeight.w800,
             ),
           ),
           const SizedBox(height: 7),
@@ -462,7 +463,7 @@ class ProfileScreen extends StatelessWidget {
       margin: const EdgeInsets.only(bottom: 14),
       decoration: BoxDecoration(
         color: Colors.white,
-        borderRadius: BorderRadius.circular(18),
+        borderRadius: BorderRadius.circular(23),
         border: Border.all(color: AppColors.border),
         boxShadow: [
           BoxShadow(
@@ -662,13 +663,15 @@ class ProfileScreen extends StatelessWidget {
       appBar: AppBar(
         automaticallyImplyLeading: false,
         elevation: 0,
-        backgroundColor: AppColors.primary,
+        backgroundColor: AppColors.background,
+        surfaceTintColor: Colors.transparent,
         title: const Text(
           'Mon profil',
           style: TextStyle(
-            color: Colors.white,
-            fontWeight: FontWeight.bold,
-            fontSize: 19,
+            color: AppColors.primary,
+            fontWeight: FontWeight.w800,
+            fontSize: 21,
+            letterSpacing: -0.4,
           ),
         ),
         actions: [
@@ -677,7 +680,7 @@ class ProfileScreen extends StatelessWidget {
             onPressed: () => _logout(context),
             icon: const Icon(
               Icons.logout,
-              color: Colors.white,
+              color: AppColors.primary,
             ),
           ),
           const SizedBox(width: 5),

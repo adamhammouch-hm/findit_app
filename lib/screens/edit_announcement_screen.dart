@@ -200,21 +200,27 @@ class _EditAnnouncementScreenState extends State<EditAnnouncementScreen> {
       appBar: AppBar(
         title: const Text(
           'Modifier mon annonce',
-          style: TextStyle(color: Colors.white),
+          style: TextStyle(
+            color: AppColors.primary,
+            fontWeight: FontWeight.w800,
+            letterSpacing: -0.3,
+          ),
         ),
-        backgroundColor: AppColors.primary,
-        iconTheme: const IconThemeData(color: Colors.white),
+        backgroundColor: AppColors.background,
+        surfaceTintColor: Colors.transparent,
+        iconTheme: const IconThemeData(color: AppColors.primary),
       ),
       body: Form(
         key: _formKey,
         child: ListView(
-          padding: const EdgeInsets.all(20),
+          padding: const EdgeInsets.fromLTRB(20, 18, 20, 34),
           children: [
             const Text(
               'Informations de l’annonce',
               style: TextStyle(
-                fontSize: 19,
-                fontWeight: FontWeight.bold,
+                fontSize: 21,
+                letterSpacing: -0.4,
+                fontWeight: FontWeight.w800,
                 color: AppColors.primary,
               ),
             ),
@@ -377,7 +383,7 @@ class _EditAnnouncementScreenState extends State<EditAnnouncementScreen> {
 
             if (_photoBase64 != null && _photoBase64!.isNotEmpty)
               ClipRRect(
-                borderRadius: BorderRadius.circular(15),
+                borderRadius: BorderRadius.circular(18),
                 child: Image.memory(
                   base64Decode(_photoBase64!),
                   height: 190,
@@ -421,14 +427,14 @@ class _EditAnnouncementScreenState extends State<EditAnnouncementScreen> {
             const SizedBox(height: 30),
 
             SizedBox(
-              height: 52,
+              height: 56,
               child: ElevatedButton(
                 onPressed: _isSaving ? null : _saveChanges,
                 style: ElevatedButton.styleFrom(
                   backgroundColor: AppColors.primary,
                   foregroundColor: Colors.white,
                   shape: RoundedRectangleBorder(
-                    borderRadius: BorderRadius.circular(14),
+                    borderRadius: BorderRadius.circular(17),
                   ),
                 ),
                 child: _isSaving

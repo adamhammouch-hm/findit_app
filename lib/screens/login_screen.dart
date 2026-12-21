@@ -1,4 +1,3 @@
-
 import 'package:flutter/material.dart';
 import 'package:firebase_auth/firebase_auth.dart';
 import '../utils/app_colors.dart';
@@ -12,7 +11,6 @@ class LoginScreen extends StatefulWidget {
 
 class _LoginScreenState extends State<LoginScreen> {
   final _formKey = GlobalKey<FormState>();
-
   final TextEditingController _nameController = TextEditingController();
   final TextEditingController _emailController = TextEditingController();
   final TextEditingController _passwordController = TextEditingController();
@@ -30,13 +28,9 @@ class _LoginScreenState extends State<LoginScreen> {
   }
 
   Future<void> _submit() async {
-    if (!_formKey.currentState!.validate()) {
-      return;
-    }
+    if (!_formKey.currentState!.validate()) return;
 
-    setState(() {
-      isLoading = true;
-    });
+    setState(() => isLoading = true);
 
     try {
       if (isLogin) {
@@ -46,7 +40,7 @@ class _LoginScreenState extends State<LoginScreen> {
         );
       } else {
         final credential =
-        await FirebaseAuth.instance.createUserWithEmailAndPassword(
+            await FirebaseAuth.instance.createUserWithEmailAndPassword(
           email: _emailController.text.trim(),
           password: _passwordController.text.trim(),
         );
@@ -57,7 +51,6 @@ class _LoginScreenState extends State<LoginScreen> {
       }
     } on FirebaseAuthException catch (e) {
       String message;
-
       switch (e.code) {
         case 'email-already-in-use':
           message = 'Cette adresse e-mail est déjà utilisée.';
@@ -85,7 +78,7 @@ class _LoginScreenState extends State<LoginScreen> {
           SnackBar(content: Text(message)),
         );
       }
-    } catch (e) {
+    } catch (_) {
       if (mounted) {
         ScaffoldMessenger.of(context).showSnackBar(
           const SnackBar(
@@ -94,12 +87,32 @@ class _LoginScreenState extends State<LoginScreen> {
         );
       }
     } finally {
-      if (mounted) {
-        setState(() {
-          isLoading = false;
-        });
-      }
+      if (mounted) setState(() => isLoading = false);
     }
+  }
+
+  InputDecoration _inputDecoration({
+    required String hint,
+    required IconData icon,
+  }) {
+    return InputDecoration(
+      hintText: hint,
+      prefixIcon: Icon(icon),
+    );
+  }
+
+  Widget _fieldLabel(String value) {
+    return Padding(
+      padding: const EdgeInsets.only(bottom: 8),
+      child: Text(
+        value,
+        style: const TextStyle(
+          color: AppColors.text,
+          fontWeight: FontWeight.w700,
+          fontSize: 13,
+        ),
+      ),
+    );
   }
 
   @override
@@ -109,229 +122,233 @@ class _LoginScreenState extends State<LoginScreen> {
       body: SafeArea(
         child: Center(
           child: SingleChildScrollView(
-            padding: const EdgeInsets.all(24),
-            child: Form(
-              key: _formKey,
-              child: Column(
-                crossAxisAlignment: CrossAxisAlignment.stretch,
-                children: [
-                  const SizedBox(height: 20),
-
-                  Center(
-                    child: Container(
-                      width: 75,
-                      height: 75,
+            padding: const EdgeInsets.fromLTRB(24, 28, 24, 34),
+            child: ConstrainedBox(
+              constraints: const BoxConstraints(maxWidth: 460),
+              child: Form(
+                key: _formKey,
+                child: Column(
+                  crossAxisAlignment: CrossAxisAlignment.stretch,
+                  children: [
+                    Align(
+                      alignment: Alignment.centerLeft,
+                      child: Container(
+                        padding: const EdgeInsets.symmetric(
+                          horizontal: 12,
+                          vertical: 7,
+                        ),
+                        decoration: BoxDecoration(
+                          color: AppColors.navySoft,
+                          borderRadius: BorderRadius.circular(30),
+                        ),
+                        child: const Text(
+                          'LA COMMUNAUTÉ QUI RETROUVE',
+                          style: TextStyle(
+                            color: AppColors.primary,
+                            fontSize: 9,
+                            fontWeight: FontWeight.w800,
+                            letterSpacing: 1.15,
+                          ),
+                        ),
+                      ),
+                    ),
+                    const SizedBox(height: 34),
+                    Container(
+                      width: 66,
+                      height: 66,
                       decoration: BoxDecoration(
                         color: AppColors.primary,
-                        borderRadius: BorderRadius.circular(22),
+                        borderRadius: BorderRadius.circular(21),
+                        boxShadow: [
+                          BoxShadow(
+                            color: AppColors.primary.withValues(alpha: 0.18),
+                            blurRadius: 20,
+                            offset: const Offset(0, 9),
+                          ),
+                        ],
                       ),
                       child: const Icon(
-                        Icons.search,
+                        Icons.travel_explore_rounded,
                         color: Colors.white,
-                        size: 42,
+                        size: 34,
                       ),
                     ),
-                  ),
-
-                  const SizedBox(height: 18),
-
-                  const Text(
-                    'FindIt',
-                    textAlign: TextAlign.center,
-                    style: TextStyle(
-                      fontSize: 30,
-                      fontWeight: FontWeight.bold,
-                      color: AppColors.primary,
-                    ),
-                  ),
-
-                  const SizedBox(height: 8),
-
-                  Text(
-                    isLogin
-                        ? 'Connectez-vous à votre compte'
-                        : 'Créez votre compte gratuitement',
-                    textAlign: TextAlign.center,
-                    style: const TextStyle(
-                      fontSize: 14,
-                      color: AppColors.grey,
-                    ),
-                  ),
-
-                  const SizedBox(height: 35),
-
-                  if (!isLogin) ...[
-                    const Text(
-                      'Nom complet',
-                      style: TextStyle(
-                        fontWeight: FontWeight.w600,
-                        color: AppColors.text,
+                    const SizedBox(height: 24),
+                    Text(
+                      isLogin ? 'Heureux de vous revoir.' : 'Bienvenue sur FindIt.',
+                      style: const TextStyle(
+                        color: AppColors.primary,
+                        fontSize: 34,
+                        height: 1.08,
+                        letterSpacing: -1.15,
+                        fontWeight: FontWeight.w800,
                       ),
                     ),
-                    const SizedBox(height: 8),
+                    const SizedBox(height: 11),
+                    Text(
+                      isLogin
+                          ? 'Connectez-vous pour retrouver un objet ou aider quelqu’un.'
+                          : 'Créez votre compte et rejoignez une communauté solidaire.',
+                      style: const TextStyle(
+                        color: AppColors.grey,
+                        fontSize: 14,
+                        height: 1.55,
+                      ),
+                    ),
+                    const SizedBox(height: 34),
+                    if (!isLogin) ...[
+                      _fieldLabel('Nom complet'),
+                      TextFormField(
+                        controller: _nameController,
+                        textCapitalization: TextCapitalization.words,
+                        decoration: _inputDecoration(
+                          hint: 'Votre nom',
+                          icon: Icons.person_outline_rounded,
+                        ),
+                        validator: (value) {
+                          if (!isLogin &&
+                              (value == null || value.trim().isEmpty)) {
+                            return 'Veuillez entrer votre nom.';
+                          }
+                          return null;
+                        },
+                      ),
+                      const SizedBox(height: 18),
+                    ],
+                    _fieldLabel('Adresse e-mail'),
                     TextFormField(
-                      controller: _nameController,
+                      controller: _emailController,
+                      keyboardType: TextInputType.emailAddress,
                       decoration: _inputDecoration(
-                        'Entrez votre nom',
-                        Icons.person_outline,
+                        hint: 'exemple@email.com',
+                        icon: Icons.mail_outline_rounded,
                       ),
                       validator: (value) {
-                        if (!isLogin &&
-                            (value == null || value.trim().isEmpty)) {
-                          return 'Veuillez entrer votre nom.';
+                        if (value == null || value.trim().isEmpty) {
+                          return 'Veuillez entrer votre e-mail.';
+                        }
+                        if (!value.contains('@') || !value.contains('.')) {
+                          return 'Veuillez entrer un e-mail valide.';
                         }
                         return null;
                       },
                     ),
                     const SizedBox(height: 18),
-                  ],
-
-                  const Text(
-                    'Adresse e-mail',
-                    style: TextStyle(
-                      fontWeight: FontWeight.w600,
-                      color: AppColors.text,
-                    ),
-                  ),
-                  const SizedBox(height: 8),
-                  TextFormField(
-                    controller: _emailController,
-                    keyboardType: TextInputType.emailAddress,
-                    decoration: _inputDecoration(
-                      'exemple@email.com',
-                      Icons.email_outlined,
-                    ),
-                    validator: (value) {
-                      if (value == null || value.trim().isEmpty) {
-                        return 'Veuillez entrer votre e-mail.';
-                      }
-                      if (!value.contains('@') || !value.contains('.')) {
-                        return 'Veuillez entrer un e-mail valide.';
-                      }
-                      return null;
-                    },
-                  ),
-
-                  const SizedBox(height: 18),
-
-                  const Text(
-                    'Mot de passe',
-                    style: TextStyle(
-                      fontWeight: FontWeight.w600,
-                      color: AppColors.text,
-                    ),
-                  ),
-                  const SizedBox(height: 8),
-                  TextFormField(
-                    controller: _passwordController,
-                    obscureText: hidePassword,
-                    decoration: _inputDecoration(
-                      'Au moins 6 caractères',
-                      Icons.lock_outline,
-                    ).copyWith(
-                      suffixIcon: IconButton(
-                        onPressed: () {
-                          setState(() {
-                            hidePassword = !hidePassword;
-                          });
-                        },
-                        icon: Icon(
-                          hidePassword
-                              ? Icons.visibility_outlined
-                              : Icons.visibility_off_outlined,
-                          color: AppColors.grey,
-                        ),
-                      ),
-                    ),
-                    validator: (value) {
-                      if (value == null || value.isEmpty) {
-                        return 'Veuillez entrer votre mot de passe.';
-                      }
-                      if (value.length < 6) {
-                        return '6 caractères minimum.';
-                      }
-                      return null;
-                    },
-                  ),
-
-                  const SizedBox(height: 26),
-
-                  SizedBox(
-                    height: 52,
-                    child: ElevatedButton(
-                      onPressed: isLoading ? null : _submit,
-                      style: ElevatedButton.styleFrom(
-                        backgroundColor: AppColors.primary,
-                        foregroundColor: Colors.white,
-                        shape: RoundedRectangleBorder(
-                          borderRadius: BorderRadius.circular(14),
-                        ),
-                      ),
-                      child: isLoading
-                          ? const SizedBox(
-                        height: 23,
-                        width: 23,
-                        child: CircularProgressIndicator(
-                          color: Colors.white,
-                          strokeWidth: 2,
-                        ),
-                      )
-                          : Text(
-                        isLogin ? 'Se connecter' : 'Créer mon compte',
-                        style: const TextStyle(
-                          fontSize: 16,
-                          fontWeight: FontWeight.bold,
-                        ),
-                      ),
-                    ),
-                  ),
-
-                  const SizedBox(height: 20),
-
-                  Row(
-                    mainAxisAlignment: MainAxisAlignment.center,
-                    children: [
-                      Text(
-                        isLogin
-                            ? 'Pas encore de compte ?'
-                            : 'Vous avez déjà un compte ?',
-                        style: const TextStyle(
-                          color: AppColors.grey,
-                          fontSize: 13,
-                        ),
-                      ),
-                      TextButton(
-                        onPressed: isLoading
-                            ? null
-                            : () {
-                          setState(() {
-                            isLogin = !isLogin;
-                            _formKey.currentState?.reset();
-                          });
-                        },
-                        child: Text(
-                          isLogin ? 'S’inscrire' : 'Se connecter',
-                          style: const TextStyle(
-                            color: AppColors.primary,
-                            fontWeight: FontWeight.bold,
+                    _fieldLabel('Mot de passe'),
+                    TextFormField(
+                      controller: _passwordController,
+                      obscureText: hidePassword,
+                      decoration: _inputDecoration(
+                        hint: 'Au moins 6 caractères',
+                        icon: Icons.lock_outline_rounded,
+                      ).copyWith(
+                        suffixIcon: IconButton(
+                          onPressed: () {
+                            setState(() => hidePassword = !hidePassword);
+                          },
+                          icon: Icon(
+                            hidePassword
+                                ? Icons.visibility_outlined
+                                : Icons.visibility_off_outlined,
+                            color: AppColors.grey,
                           ),
                         ),
                       ),
-                    ],
-                  ),
-
-                  const SizedBox(height: 15),
-
-                  const Text(
-                    'En utilisant FindIt, vous pouvez aider les autres à retrouver leurs objets.',
-                    textAlign: TextAlign.center,
-                    style: TextStyle(
-                      color: AppColors.grey,
-                      fontSize: 12,
-                      height: 1.5,
+                      validator: (value) {
+                        if (value == null || value.isEmpty) {
+                          return 'Veuillez entrer votre mot de passe.';
+                        }
+                        if (value.length < 6) return '6 caractères minimum.';
+                        return null;
+                      },
                     ),
-                  ),
-                ],
+                    const SizedBox(height: 26),
+                    SizedBox(
+                      height: 58,
+                      child: ElevatedButton(
+                        onPressed: isLoading ? null : _submit,
+                        style: ElevatedButton.styleFrom(
+                          backgroundColor: AppColors.primary,
+                          foregroundColor: Colors.white,
+                          disabledBackgroundColor: AppColors.grey,
+                          elevation: 0,
+                          shape: RoundedRectangleBorder(
+                            borderRadius: BorderRadius.circular(19),
+                          ),
+                        ),
+                        child: isLoading
+                            ? const SizedBox(
+                                width: 22,
+                                height: 22,
+                                child: CircularProgressIndicator(
+                                  color: Colors.white,
+                                  strokeWidth: 2,
+                                ),
+                              )
+                            : Row(
+                                mainAxisAlignment: MainAxisAlignment.center,
+                                children: [
+                                  Text(
+                                    isLogin ? 'Se connecter' : 'Créer mon compte',
+                                    style: const TextStyle(
+                                      fontSize: 15,
+                                      fontWeight: FontWeight.w700,
+                                    ),
+                                  ),
+                                  const SizedBox(width: 9),
+                                  const Icon(Icons.arrow_forward_rounded, size: 19),
+                                ],
+                              ),
+                      ),
+                    ),
+                    const SizedBox(height: 22),
+                    Row(
+                      mainAxisAlignment: MainAxisAlignment.center,
+                      children: [
+                        Flexible(
+                          child: Text(
+                            isLogin
+                                ? 'Pas encore de compte ?'
+                                : 'Vous avez déjà un compte ?',
+                            style: const TextStyle(
+                              color: AppColors.grey,
+                              fontSize: 13,
+                            ),
+                          ),
+                        ),
+                        TextButton(
+                          onPressed: isLoading
+                              ? null
+                              : () {
+                                  setState(() {
+                                    isLogin = !isLogin;
+                                    _formKey.currentState?.reset();
+                                  });
+                                },
+                          child: Text(
+                            isLogin ? 'S’inscrire' : 'Se connecter',
+                            style: const TextStyle(
+                              color: AppColors.secondary,
+                              fontWeight: FontWeight.w800,
+                            ),
+                          ),
+                        ),
+                      ],
+                    ),
+                    const SizedBox(height: 24),
+                    const Divider(color: AppColors.border),
+                    const SizedBox(height: 15),
+                    const Text(
+                      'Perdu, trouvé, retrouvé. Chaque annonce peut faire la différence.',
+                      textAlign: TextAlign.center,
+                      style: TextStyle(
+                        color: AppColors.grey,
+                        fontSize: 12,
+                        height: 1.5,
+                      ),
+                    ),
+                  ],
+                ),
               ),
             ),
           ),
@@ -339,29 +356,4 @@ class _LoginScreenState extends State<LoginScreen> {
       ),
     );
   }
-
-  InputDecoration _inputDecoration(String hint, IconData icon) {
-    return InputDecoration(
-      hintText: hint,
-      prefixIcon: Icon(icon, color: AppColors.grey),
-      filled: true,
-      fillColor: Colors.white,
-      border: OutlineInputBorder(
-        borderRadius: BorderRadius.circular(13),
-        borderSide: BorderSide.none,
-      ),
-      enabledBorder: OutlineInputBorder(
-        borderRadius: BorderRadius.circular(13),
-        borderSide: const BorderSide(color: AppColors.border),
-      ),
-      focusedBorder: OutlineInputBorder(
-        borderRadius: BorderRadius.circular(13),
-        borderSide: const BorderSide(
-          color: AppColors.primary,
-          width: 1.5,
-        ),
-      ),
-    );
-  }
 }
-
