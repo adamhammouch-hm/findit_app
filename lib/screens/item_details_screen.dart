@@ -141,7 +141,6 @@ class ItemDetailsScreen extends StatelessWidget {
                 letterSpacing: -0.35,
                 fontWeight: FontWeight.w800,
                 color: AppColors.primary,
-                letterSpacing: -0.3,
               ),
             ),
             const SizedBox(height: 10),
