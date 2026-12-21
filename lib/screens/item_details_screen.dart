@@ -39,12 +39,12 @@ class ItemDetailsScreen extends StatelessWidget {
       ),
       body: SingleChildScrollView(
         physics: const BouncingScrollPhysics(),
-        padding: const EdgeInsets.fromLTRB(18, 8, 18, 30),
+        padding: const EdgeInsets.fromLTRB(20, 12, 20, 34),
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
             ClipRRect(
-              borderRadius: BorderRadius.circular(25),
+              borderRadius: BorderRadius.circular(28),
               child: _buildImage(),
             ),
             const SizedBox(height: 22),
@@ -96,9 +96,9 @@ class ItemDetailsScreen extends StatelessWidget {
             Text(
               title,
               style: const TextStyle(
-                fontSize: 27,
-                height: 1.15,
-                letterSpacing: -0.7,
+                fontSize: 30,
+                height: 1.12,
+                letterSpacing: -0.9,
                 fontWeight: FontWeight.w800,
                 color: AppColors.primary,
               ),
@@ -108,7 +108,7 @@ class ItemDetailsScreen extends StatelessWidget {
               padding: const EdgeInsets.all(17),
               decoration: BoxDecoration(
                 color: AppColors.white,
-                borderRadius: BorderRadius.circular(21),
+                borderRadius: BorderRadius.circular(24),
                 border: Border.all(color: AppColors.border),
               ),
               child: Column(
@@ -137,7 +137,8 @@ class ItemDetailsScreen extends StatelessWidget {
             const Text(
               'À propos de l’objet',
               style: TextStyle(
-                fontSize: 18,
+                fontSize: 20,
+                letterSpacing: -0.35,
                 fontWeight: FontWeight.w800,
                 color: AppColors.primary,
                 letterSpacing: -0.3,
@@ -233,7 +234,7 @@ class ItemDetailsScreen extends StatelessWidget {
         return Image.memory(
           base64Decode(photoBase64!),
           width: double.infinity,
-          height: 265,
+          height: 285,
           fit: BoxFit.cover,
           errorBuilder: (context, error, stackTrace) => _buildPlaceholder(),
         );
