@@ -162,14 +162,40 @@ class _HomeScreenState extends State<HomeScreen> {
                   ],
                 ),
 
-                const SizedBox(height: 27),
+                const SizedBox(height: 30),
+
+                Container(
+                  padding: const EdgeInsets.symmetric(horizontal: 11, vertical: 7),
+                  decoration: BoxDecoration(
+                    color: AppColors.coralMist,
+                    borderRadius: BorderRadius.circular(30),
+                  ),
+                  child: const Row(
+                    mainAxisSize: MainAxisSize.min,
+                    children: [
+                      Icon(Icons.auto_awesome_rounded, size: 13, color: AppColors.accentDeep),
+                      SizedBox(width: 6),
+                      Text(
+                        'LA COMMUNAUTÉ QUI RETROUVE',
+                        style: TextStyle(
+                          color: AppColors.accentDeep,
+                          fontSize: 9,
+                          fontWeight: FontWeight.w800,
+                          letterSpacing: 1.0,
+                        ),
+                      ),
+                    ],
+                  ),
+                ),
+                const SizedBox(height: 13),
 
                 const Text(
                   'Retrouvons ce qui compte.',
                   style: TextStyle(
-                    fontSize: 24,
+                    fontSize: 29,
+                    height: 1.12,
                     fontWeight: FontWeight.w800,
-                    letterSpacing: -0.6,
+                    letterSpacing: -0.95,
                     color: AppColors.primary,
                   ),
                 ),
@@ -179,8 +205,8 @@ class _HomeScreenState extends State<HomeScreen> {
                 const Text(
                   'Un objet perdu ou trouvé ? La communauté FindIt peut vous aider à le retrouver.',
                   style: TextStyle(
-                    fontSize: 13,
-                    height: 1.5,
+                    fontSize: 14,
+                    height: 1.55,
                     color: AppColors.grey,
                   ),
                 ),
@@ -196,12 +222,12 @@ class _HomeScreenState extends State<HomeScreen> {
                   },
                   child: Container(
                     padding: const EdgeInsets.symmetric(
-                      horizontal: 16,
-                      vertical: 16,
+                      horizontal: 18,
+                      vertical: 18,
                     ),
                     decoration: BoxDecoration(
                       color: Colors.white,
-                      borderRadius: BorderRadius.circular(19),
+                      borderRadius: BorderRadius.circular(21),
                       border: Border.all(color: AppColors.border),
                       boxShadow: [
                         BoxShadow(
@@ -233,7 +259,7 @@ class _HomeScreenState extends State<HomeScreen> {
                   ),
                 ),
 
-                const SizedBox(height: 22),
+                const SizedBox(height: 20),
 
                 // Bannière de publication
                 Container(
@@ -248,7 +274,8 @@ class _HomeScreenState extends State<HomeScreen> {
                         AppColors.secondary,
                       ],
                     ),
-                    borderRadius: BorderRadius.circular(22),
+                    borderRadius: BorderRadius.circular(26),
+                    border: Border.all(color: Colors.white.withValues(alpha: 0.10)),
                     boxShadow: [
                       BoxShadow(
                         color: AppColors.primary.withValues(alpha: 0.2),
@@ -327,14 +354,15 @@ class _HomeScreenState extends State<HomeScreen> {
                   ),
                 ),
 
-                const SizedBox(height: 27),
+                const SizedBox(height: 30),
 
                 // Catégories
                 const Text(
                   'Catégories',
                   style: TextStyle(
-                    fontSize: 19,
-                    fontWeight: FontWeight.bold,
+                    fontSize: 20,
+                    fontWeight: FontWeight.w800,
+                    letterSpacing: -0.35,
                     color: AppColors.text,
                   ),
                 ),
@@ -342,7 +370,7 @@ class _HomeScreenState extends State<HomeScreen> {
                 const SizedBox(height: 13),
 
                 SizedBox(
-                  height: 82,
+                  height: 94,
                   child: ListView.separated(
                     scrollDirection: Axis.horizontal,
                     itemCount: categories.length,
@@ -364,13 +392,13 @@ class _HomeScreenState extends State<HomeScreen> {
                         },
                         child: AnimatedContainer(
                           duration: const Duration(milliseconds: 200),
-                          width: 76,
-                          padding: const EdgeInsets.symmetric(vertical: 9),
+                          width: 84,
+                          padding: const EdgeInsets.symmetric(vertical: 11),
                           decoration: BoxDecoration(
                             color: isSelected
                                 ? AppColors.primary
                                 : Colors.white,
-                            borderRadius: BorderRadius.circular(15),
+                            borderRadius: BorderRadius.circular(19),
                             border: Border.all(
                               color: isSelected
                                   ? AppColors.primary
@@ -408,7 +436,7 @@ class _HomeScreenState extends State<HomeScreen> {
                   ),
                 ),
 
-                const SizedBox(height: 27),
+                const SizedBox(height: 31),
 
                 // Titre des annonces
                 Row(
@@ -417,8 +445,9 @@ class _HomeScreenState extends State<HomeScreen> {
                       child: Text(
                         'Annonces récentes',
                         style: TextStyle(
-                          fontSize: 19,
-                          fontWeight: FontWeight.bold,
+                          fontSize: 20,
+                          fontWeight: FontWeight.w800,
+                          letterSpacing: -0.35,
                           color: AppColors.text,
                         ),
                       ),
@@ -585,8 +614,8 @@ class _HomeScreenState extends State<HomeScreen> {
                       try {
                         itemImage = Image.memory(
                           base64Decode(photoBase64),
-                          width: 116,
-                          height: 126,
+                          width: 128,
+                          height: 138,
                           fit: BoxFit.cover,
                           errorBuilder: (_, __, ___) {
                             return Icon(
@@ -635,7 +664,7 @@ class _HomeScreenState extends State<HomeScreen> {
                         margin: const EdgeInsets.only(bottom: 14),
                         decoration: BoxDecoration(
                           color: Colors.white,
-                          borderRadius: BorderRadius.circular(22),
+                          borderRadius: BorderRadius.circular(24),
                           border: Border.all(color: AppColors.border),
                           boxShadow: [
                             BoxShadow(
@@ -653,8 +682,8 @@ class _HomeScreenState extends State<HomeScreen> {
                                 bottomLeft: Radius.circular(21),
                               ),
                               child: Container(
-                                width: 116,
-                                height: 126,
+                                width: 128,
+                                height: 138,
                                 color: AppColors.background,
                                 child: itemImage,
                               ),
@@ -715,7 +744,8 @@ class _HomeScreenState extends State<HomeScreen> {
                                       overflow: TextOverflow.ellipsis,
                                       style: const TextStyle(
                                         fontWeight: FontWeight.bold,
-                                        fontSize: 14,
+                                        fontSize: 15,
+                                        letterSpacing: -0.2,
                                         color: AppColors.text,
                                       ),
                                     ),
