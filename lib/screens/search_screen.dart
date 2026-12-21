@@ -532,7 +532,7 @@ class _SearchScreenState extends State<SearchScreen> {
                           margin: const EdgeInsets.only(bottom: 14),
                           decoration: BoxDecoration(
                             color: Colors.white,
-                            borderRadius: BorderRadius.circular(19),
+                            borderRadius: BorderRadius.circular(22),
                             border: Border.all(
                               color: AppColors.border,
                             ),
@@ -550,12 +550,12 @@ class _SearchScreenState extends State<SearchScreen> {
                             children: [
                               ClipRRect(
                                 borderRadius: const BorderRadius.only(
-                                  topLeft: Radius.circular(18),
-                                  bottomLeft: Radius.circular(18),
+                                  topLeft: Radius.circular(21),
+                                  bottomLeft: Radius.circular(21),
                                 ),
                                 child: Container(
-                                  width: 105,
-                                  height: 115,
+                                  width: 112,
+                                  height: 124,
                                   color: AppColors.background,
                                   child: _buildPhoto(
                                     photoBase64,
