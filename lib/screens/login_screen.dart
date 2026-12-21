@@ -122,7 +122,7 @@ class _LoginScreenState extends State<LoginScreen> {
       body: SafeArea(
         child: Center(
           child: SingleChildScrollView(
-            padding: const EdgeInsets.fromLTRB(24, 22, 24, 28),
+            padding: const EdgeInsets.fromLTRB(24, 28, 24, 34),
             child: ConstrainedBox(
               constraints: const BoxConstraints(maxWidth: 460),
               child: Form(
@@ -178,9 +178,9 @@ class _LoginScreenState extends State<LoginScreen> {
                       isLogin ? 'Heureux de vous revoir.' : 'Bienvenue sur FindIt.',
                       style: const TextStyle(
                         color: AppColors.primary,
-                        fontSize: 31,
-                        height: 1.12,
-                        letterSpacing: -1.0,
+                        fontSize: 34,
+                        height: 1.08,
+                        letterSpacing: -1.15,
                         fontWeight: FontWeight.w800,
                       ),
                     ),
@@ -195,7 +195,7 @@ class _LoginScreenState extends State<LoginScreen> {
                         height: 1.55,
                       ),
                     ),
-                    const SizedBox(height: 30),
+                    const SizedBox(height: 34),
                     if (!isLogin) ...[
                       _fieldLabel('Nom complet'),
                       TextFormField(
@@ -264,7 +264,7 @@ class _LoginScreenState extends State<LoginScreen> {
                     ),
                     const SizedBox(height: 26),
                     SizedBox(
-                      height: 56,
+                      height: 58,
                       child: ElevatedButton(
                         onPressed: isLoading ? null : _submit,
                         style: ElevatedButton.styleFrom(
@@ -273,7 +273,7 @@ class _LoginScreenState extends State<LoginScreen> {
                           disabledBackgroundColor: AppColors.grey,
                           elevation: 0,
                           shape: RoundedRectangleBorder(
-                            borderRadius: BorderRadius.circular(17),
+                            borderRadius: BorderRadius.circular(19),
                           ),
                         ),
                         child: isLoading
