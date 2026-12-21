@@ -131,14 +131,16 @@ class _SearchScreenState extends State<SearchScreen> {
     return Scaffold(
       backgroundColor: AppColors.background,
       appBar: AppBar(
-        backgroundColor: Colors.white,
+        backgroundColor: AppColors.background,
+        surfaceTintColor: Colors.transparent,
         elevation: 0,
         centerTitle: false,
         title: const Text(
-          'Rechercher',
+          'Explorer les annonces',
           style: TextStyle(
-            fontWeight: FontWeight.bold,
-            fontSize: 23,
+            fontWeight: FontWeight.w800,
+            fontSize: 22,
+            letterSpacing: -0.5,
             color: AppColors.primary,
           ),
         ),
