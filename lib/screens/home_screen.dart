@@ -127,9 +127,9 @@ class _HomeScreenState extends State<HomeScreen> {
                         ],
                       ),
                       child: const Icon(
-                        Icons.search,
+                        Icons.travel_explore_rounded,
                         color: Colors.white,
-                        size: 26,
+                        size: 27,
                       ),
                     ),
                     const SizedBox(width: 11),
@@ -165,18 +165,19 @@ class _HomeScreenState extends State<HomeScreen> {
                 const SizedBox(height: 27),
 
                 const Text(
-                  'Bonjour ! 👋',
+                  'Retrouvons ce qui compte.',
                   style: TextStyle(
-                    fontSize: 25,
-                    fontWeight: FontWeight.bold,
-                    color: AppColors.text,
+                    fontSize: 24,
+                    fontWeight: FontWeight.w800,
+                    letterSpacing: -0.6,
+                    color: AppColors.primary,
                   ),
                 ),
 
                 const SizedBox(height: 7),
 
                 const Text(
-                  'Retrouvez ce que vous avez perdu ou aidez quelqu’un à retrouver son objet.',
+                  'Un objet perdu ou trouvé ? La communauté FindIt peut vous aider à le retrouver.',
                   style: TextStyle(
                     fontSize: 13,
                     height: 1.5,
@@ -200,7 +201,7 @@ class _HomeScreenState extends State<HomeScreen> {
                     ),
                     decoration: BoxDecoration(
                       color: Colors.white,
-                      borderRadius: BorderRadius.circular(17),
+                      borderRadius: BorderRadius.circular(19),
                       border: Border.all(color: AppColors.border),
                       boxShadow: [
                         BoxShadow(
@@ -584,8 +585,8 @@ class _HomeScreenState extends State<HomeScreen> {
                       try {
                         itemImage = Image.memory(
                           base64Decode(photoBase64),
-                          width: 105,
-                          height: 112,
+                          width: 116,
+                          height: 126,
                           fit: BoxFit.cover,
                           errorBuilder: (_, __, ___) {
                             return Icon(
@@ -634,7 +635,7 @@ class _HomeScreenState extends State<HomeScreen> {
                         margin: const EdgeInsets.only(bottom: 14),
                         decoration: BoxDecoration(
                           color: Colors.white,
-                          borderRadius: BorderRadius.circular(19),
+                          borderRadius: BorderRadius.circular(22),
                           border: Border.all(color: AppColors.border),
                           boxShadow: [
                             BoxShadow(
@@ -648,12 +649,12 @@ class _HomeScreenState extends State<HomeScreen> {
                           children: [
                             ClipRRect(
                               borderRadius: const BorderRadius.only(
-                                topLeft: Radius.circular(18),
-                                bottomLeft: Radius.circular(18),
+                                topLeft: Radius.circular(21),
+                                bottomLeft: Radius.circular(21),
                               ),
                               child: Container(
-                                width: 105,
-                                height: 112,
+                                width: 116,
+                                height: 126,
                                 color: AppColors.background,
                                 child: itemImage,
                               ),
