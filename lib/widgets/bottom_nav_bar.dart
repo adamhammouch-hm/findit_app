@@ -27,15 +27,15 @@ class BottomNavBar extends StatelessWidget {
           onTap: () => onTap(index),
           borderRadius: BorderRadius.circular(18),
           child: Padding(
-            padding: const EdgeInsets.symmetric(vertical: 9),
+            padding: const EdgeInsets.symmetric(vertical: 8),
             child: Column(
               mainAxisSize: MainAxisSize.min,
               children: [
                 AnimatedContainer(
                   duration: const Duration(milliseconds: 180),
                   padding: const EdgeInsets.symmetric(
-                    horizontal: 17,
-                    vertical: 5,
+                    horizontal: 19,
+                    vertical: 6,
                   ),
                   decoration: BoxDecoration(
                     color: selected
@@ -45,7 +45,7 @@ class BottomNavBar extends StatelessWidget {
                   ),
                   child: Icon(
                     icon,
-                    size: 23,
+                    size: 22,
                     color: selected ? AppColors.primary : AppColors.grey,
                   ),
                 ),
@@ -53,7 +53,7 @@ class BottomNavBar extends StatelessWidget {
                 Text(
                   label,
                   style: TextStyle(
-                    fontSize: 10,
+                    fontSize: 10.5,
                     fontWeight: selected ? FontWeight.w700 : FontWeight.w500,
                     color: selected ? AppColors.primary : AppColors.grey,
                   ),
@@ -72,8 +72,9 @@ class BottomNavBar extends StatelessWidget {
       decoration: BoxDecoration(
         color: AppColors.white,
         border: const Border(
-          top: BorderSide(color: AppColors.border, width: 0.8),
+          top: BorderSide(color: AppColors.border, width: 0.7),
         ),
+        borderRadius: const BorderRadius.vertical(top: Radius.circular(22)),
         boxShadow: [
           BoxShadow(
             color: AppColors.primary.withValues(alpha: 0.045),
@@ -85,7 +86,7 @@ class BottomNavBar extends StatelessWidget {
       child: SafeArea(
         top: false,
         child: Padding(
-          padding: const EdgeInsets.fromLTRB(8, 5, 8, 3),
+          padding: const EdgeInsets.fromLTRB(10, 7, 10, 4),
           child: Row(
             children: [
               _item(index: 0, icon: Icons.home_rounded, label: 'Accueil'),
