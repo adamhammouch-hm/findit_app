@@ -88,8 +88,8 @@ class _SearchScreenState extends State<SearchScreen> {
       try {
         return Image.memory(
           base64Decode(photoBase64),
-          width: 105,
-          height: 115,
+          width: 120,
+          height: 132,
           fit: BoxFit.cover,
           errorBuilder: (_, __, ___) {
             return _buildPlaceholder(category);
