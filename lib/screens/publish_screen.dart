@@ -230,8 +230,9 @@ class _PublishScreenState extends State<PublishScreen> {
                 Text(
                   title,
                   style: const TextStyle(
-                    fontSize: 16,
-                    fontWeight: FontWeight.bold,
+                    fontSize: 17,
+                    letterSpacing: -0.2,
+                    fontWeight: FontWeight.w800,
                     color: AppColors.text,
                   ),
                 ),
@@ -268,7 +269,7 @@ class _PublishScreenState extends State<PublishScreen> {
             color: selected
                 ? color.withValues(alpha: 0.10)
                 : Colors.white,
-            borderRadius: BorderRadius.circular(15),
+            borderRadius: BorderRadius.circular(18),
             border: Border.all(
               color: selected ? color : AppColors.border,
               width: selected ? 1.8 : 1,
@@ -299,10 +300,10 @@ class _PublishScreenState extends State<PublishScreen> {
 
   Widget _buildCard({required Widget child}) {
     return Container(
-      padding: const EdgeInsets.all(17),
+      padding: const EdgeInsets.all(20),
       decoration: BoxDecoration(
         color: Colors.white,
-        borderRadius: BorderRadius.circular(20),
+        borderRadius: BorderRadius.circular(24),
         border: Border.all(color: AppColors.border),
         boxShadow: [
           BoxShadow(
@@ -352,7 +353,8 @@ class _PublishScreenState extends State<PublishScreen> {
                   begin: Alignment.topLeft,
                   end: Alignment.bottomRight,
                 ),
-                borderRadius: BorderRadius.circular(20),
+                borderRadius: BorderRadius.circular(26),
+                border: Border.all(color: Colors.white.withValues(alpha: 0.10)),
               ),
               child: const Row(
                 children: [
@@ -364,8 +366,10 @@ class _PublishScreenState extends State<PublishScreen> {
                           'Un objet perdu ou trouvé ?',
                           style: TextStyle(
                             color: Colors.white,
-                            fontSize: 18,
-                            fontWeight: FontWeight.bold,
+                            fontSize: 20,
+                            height: 1.15,
+                            letterSpacing: -0.4,
+                            fontWeight: FontWeight.w800,
                           ),
                         ),
                         SizedBox(height: 8),
