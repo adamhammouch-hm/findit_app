@@ -1,6 +1,9 @@
 import 'dart:convert';
 import 'package:flutter/material.dart';
+import 'package:cloud_firestore/cloud_firestore.dart';
+import 'package:firebase_auth/firebase_auth.dart';
 import '../utils/app_colors.dart';
+import 'chat_screen.dart';
 
 class ItemDetailsScreen extends StatelessWidget {
   final String title;
@@ -13,6 +16,9 @@ class ItemDetailsScreen extends StatelessWidget {
   final Color typeColor;
   final String? photoBase64;
   final String phone;
+  final String announcementId;
+  final String ownerId;
+  final String ownerName;
 
   const ItemDetailsScreen({
     super.key,
@@ -26,7 +32,59 @@ class ItemDetailsScreen extends StatelessWidget {
     required this.typeColor,
     this.photoBase64,
     this.phone = '',
+    this.announcementId = '',
+    this.ownerId = '',
+    this.ownerName = 'Utilisateur FindIt',
   });
+
+  Future<void> _openChat(BuildContext context) async {
+    final user = FirebaseAuth.instance.currentUser;
+    if (user == null) {
+      ScaffoldMessenger.of(context).showSnackBar(
+        const SnackBar(content: Text('Connectez-vous pour envoyer un message.')),
+      );
+      return;
+    }
+    if (ownerId.isEmpty || announcementId.isEmpty || user.uid == ownerId) return;
+
+    final ids = [user.uid, ownerId]..sort();
+    final conversationId = announcementId + '_' + ids.join('_');
+    final reference = FirebaseFirestore.instance.collection('conversations').doc(conversationId);
+    try {
+      final snapshot = await reference.get();
+      if (!snapshot.exists) {
+        final currentName = user.displayName?.trim().isNotEmpty == true
+            ? user.displayName!.trim()
+            : (user.email ?? 'Utilisateur FindIt');
+        await reference.set({
+          'announcementId': announcementId,
+          'announcementTitle': title,
+          'participants': ids,
+          'participantNames': {
+            user.uid: currentName,
+            ownerId: ownerName,
+          },
+          'createdAt': FieldValue.serverTimestamp(),
+          'lastMessage': '',
+          'lastMessageAt': FieldValue.serverTimestamp(),
+          'lastSenderId': '',
+        });
+      }
+      if (!context.mounted) return;
+      Navigator.push(context, MaterialPageRoute(
+        builder: (_) => ChatScreen(
+          conversationId: conversationId,
+          otherUserName: ownerName,
+          announcementTitle: title,
+        ),
+      ));
+    } catch (error) {
+      if (!context.mounted) return;
+      ScaffoldMessenger.of(context).showSnackBar(
+        SnackBar(content: Text('Impossible d’ouvrir la conversation : ' + error.toString())),
+      );
+    }
+  }
 
   @override
   Widget build(BuildContext context) {
@@ -221,6 +279,23 @@ class ItemDetailsScreen extends StatelessWidget {
                 ],
               ),
             ),
+            if (ownerId.isNotEmpty && ownerId != FirebaseAuth.instance.currentUser?.uid) ...[
+              const SizedBox(height: 14),
+              SizedBox(
+                width: double.infinity,
+                height: 54,
+                child: ElevatedButton.icon(
+                  onPressed: () => _openChat(context),
+                  icon: const Icon(Icons.chat_bubble_outline_rounded),
+                  label: const Text('Envoyer un message'),
+                  style: ElevatedButton.styleFrom(
+                    backgroundColor: AppColors.primary,
+                    foregroundColor: Colors.white,
+                    shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(17)),
+                  ),
+                ),
+              ),
+            ],
           ],
         ),
       ),
