@@ -29,6 +29,6 @@ class FindItCities {
     replacements.forEach((from, to) {
       result = result.replaceAll(from, to);
     });
-    return result.replaceAll(RegExp(r'\\s+'), ' ');
+    return result.replaceAll(RegExp(r'\s+'), ' ');
   }
 }
