@@ -7,6 +7,7 @@ import 'package:cloud_firestore/cloud_firestore.dart';
 import 'package:image_picker/image_picker.dart';
 
 import '../utils/app_colors.dart';
+import '../utils/findit_cities.dart';
 
 class PublishScreen extends StatefulWidget {
   const PublishScreen({super.key});
@@ -20,7 +21,7 @@ class _PublishScreenState extends State<PublishScreen> {
 
   final _titleController = TextEditingController();
   final _descriptionController = TextEditingController();
-  final _cityController = TextEditingController();
+  String? _selectedCity;
   final _locationController = TextEditingController();
   final _phoneController = TextEditingController();
 
@@ -44,7 +45,6 @@ class _PublishScreenState extends State<PublishScreen> {
   void dispose() {
     _titleController.dispose();
     _descriptionController.dispose();
-    _cityController.dispose();
     _locationController.dispose();
     _phoneController.dispose();
     super.dispose();
@@ -115,7 +115,7 @@ class _PublishScreenState extends State<PublishScreen> {
         'description': _descriptionController.text.trim(),
         'type': _type,
         'category': _category,
-        'city': _cityController.text.trim(),
+        'city': _selectedCity ?? '',
         'location': _locationController.text.trim(),
         'phone': _phoneController.text.trim(),
         'userId': user.uid,
@@ -136,7 +136,7 @@ class _PublishScreenState extends State<PublishScreen> {
 
       _titleController.clear();
       _descriptionController.clear();
-      _cityController.clear();
+      _selectedCity = null;
       _locationController.clear();
       _phoneController.clear();
 
@@ -505,20 +505,21 @@ class _PublishScreenState extends State<PublishScreen> {
                     'Indiquez où l’objet a été perdu ou trouvé',
                     Icons.location_on_outlined,
                   ),
-                  TextFormField(
-                    controller: _cityController,
-                    textCapitalization: TextCapitalization.words,
+                  DropdownButtonFormField<String>(
+                    value: _selectedCity,
+                    isExpanded: true,
                     decoration: _inputDecoration(
                       label: 'Ville',
-                      hint: 'Exemple : Fès',
+                      hint: 'Choisissez une ville',
                       icon: Icons.location_city_outlined,
                     ),
-                    validator: (value) {
-                      if (value == null || value.trim().isEmpty) {
-                        return 'Veuillez saisir une ville.';
-                      }
-                      return null;
-                    },
+                    items: FindItCities.all.map((city) {
+                      return DropdownMenuItem(value: city, child: Text(city));
+                    }).toList(),
+                    onChanged: (value) => setState(() => _selectedCity = value),
+                    validator: (value) => value == null
+                        ? 'Veuillez choisir une ville.'
+                        : null,
                   ),
                   const SizedBox(height: 16),
                   TextFormField(
