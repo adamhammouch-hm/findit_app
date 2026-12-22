@@ -2,6 +2,7 @@ import 'package:cloud_firestore/cloud_firestore.dart';
 import 'package:firebase_auth/firebase_auth.dart';
 import 'package:flutter/material.dart';
 import '../utils/app_colors.dart';
+import '../utils/findit_cities.dart';
 
 class NotificationPreferencesScreen extends StatefulWidget {
   const NotificationPreferencesScreen({super.key});
@@ -11,9 +12,10 @@ class NotificationPreferencesScreen extends StatefulWidget {
 
 class _NotificationPreferencesScreenState extends State<NotificationPreferencesScreen> {
   static const categories = ['Téléphones', 'Documents', 'Clés', 'Vêtements', 'Sacs', 'Animaux', 'Autres'];
-  static const cities = ['Toutes les villes', 'Fès', 'Meknès', 'Rabat', 'Casablanca', 'Marrakech', 'Tanger', 'Agadir'];
+  static const allCitiesOption = 'Toutes les villes';
+  List<String> get cities => [allCitiesOption, ...FindItCities.all];
   final selected = <String>{};
-  String city = 'Toutes les villes';
+  String city = allCitiesOption;
   bool loading = true;
   bool saving = false;
 
@@ -34,7 +36,7 @@ class _NotificationPreferencesScreenState extends State<NotificationPreferencesS
         final data = snap.data()!;
         selected.addAll(List<String>.from(data['categories'] ?? const []));
         final saved = data['city']?.toString() ?? '';
-        city = saved.isEmpty ? 'Toutes les villes' : saved;
+        city = saved.isEmpty ? allCitiesOption : saved;
       } else { selected.addAll(categories); }
     } catch (e) {
       if (mounted) ScaffoldMessenger.of(context).showSnackBar(SnackBar(content: Text('Chargement impossible : ' + e.toString())));
@@ -45,7 +47,7 @@ class _NotificationPreferencesScreenState extends State<NotificationPreferencesS
     final ref = reference; if (ref == null) return;
     setState(() => saving = true);
     try {
-      await ref.set({'categories': selected.toList(), 'city': city == 'Toutes les villes' ? '' : city, 'updatedAt': FieldValue.serverTimestamp()}, SetOptions(merge: true));
+      await ref.set({'categories': selected.toList(), 'city': city == allCitiesOption ? '' : city, 'updatedAt': FieldValue.serverTimestamp()}, SetOptions(merge: true));
       if (!mounted) return;
       ScaffoldMessenger.of(context).showSnackBar(const SnackBar(content: Text('Préférences enregistrées.')));
       Navigator.pop(context);
@@ -76,7 +78,7 @@ class _NotificationPreferencesScreenState extends State<NotificationPreferencesS
         Container(padding: const EdgeInsets.all(17), decoration: BoxDecoration(color: AppColors.white, borderRadius: BorderRadius.circular(22), border: Border.all(color: AppColors.border)), child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
           const Text('Ville', style: TextStyle(fontSize: 15, fontWeight: FontWeight.w800, color: AppColors.primary)),
           const SizedBox(height: 10),
-          DropdownButtonFormField<String>(value: cities.contains(city) ? city : 'Toutes les villes', decoration: const InputDecoration(prefixIcon: Icon(Icons.location_city_outlined), border: OutlineInputBorder()), items: cities.map((item) => DropdownMenuItem(value: item, child: Text(item))).toList(), onChanged: (value) { if (value != null) setState(() => city = value); }),
+          DropdownButtonFormField<String>(value: cities.contains(city) ? city : allCitiesOption, decoration: const InputDecoration(prefixIcon: Icon(Icons.location_city_outlined), border: OutlineInputBorder()), items: cities.map((item) => DropdownMenuItem(value: item, child: Text(item))).toList(), onChanged: (value) { if (value != null) setState(() => city = value); }),
           const SizedBox(height: 8),
           const Text('« Toutes les villes » permet de recevoir les annonces de toutes les régions.', style: TextStyle(color: AppColors.grey, fontSize: 12, height: 1.4)),
         ])),
