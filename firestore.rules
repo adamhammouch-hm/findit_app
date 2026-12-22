@@ -24,7 +24,12 @@ service cloud.firestore {
           && request.auth.uid in resource.data.participants;
       }
 
-      allow get, list: if isParticipant();
+      // Autoriser la vérification d'un ID de conversation inexistant,
+      // sans permettre de lire une conversation existante à un non-participant.
+      allow get: if signedIn()
+        && (!exists(/databases/$(database)/documents/conversations/$(conversationId))
+          || isParticipant());
+      allow list: if isParticipant();
 
       allow create: if signedIn()
         && request.auth.uid in request.resource.data.participants
