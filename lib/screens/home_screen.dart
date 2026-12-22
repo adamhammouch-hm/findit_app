@@ -6,6 +6,7 @@ import 'package:cloud_firestore/cloud_firestore.dart';
 import 'package:firebase_auth/firebase_auth.dart';
 
 import '../utils/app_colors.dart';
+import '../utils/findit_cities.dart';
 import '../widgets/bottom_nav_bar.dart';
 import 'search_screen.dart';
 import 'publish_screen.dart';
@@ -125,7 +126,7 @@ class _HomeScreenState extends State<HomeScreen> {
         final category = data['category']?.toString() ?? '';
         final city = data['city']?.toString().trim() ?? '';
         if (!selectedCategories.contains(category)) continue;
-        if (selectedCity.isNotEmpty && selectedCity.toLowerCase() != city.toLowerCase()) continue;
+        if (selectedCity.isNotEmpty && FindItCities.normalize(selectedCity) != FindItCities.normalize(city)) continue;
 
         final notification = notifications.doc(announcement.id);
         final existing = await notification.get();
