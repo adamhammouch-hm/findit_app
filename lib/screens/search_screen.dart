@@ -526,7 +526,7 @@ class _SearchScreenState extends State<SearchScreen> {
                                 typeColor: typeColor,
                                 photoBase64: photoBase64,
                                 phone: phone,
-                                announcementId: results[index].id,
+                                announcementId: doc.id,
                                 ownerId: data['userId']?.toString() ?? '',
                                 ownerName: data['userName']?.toString() ?? 'Utilisateur FindIt',
                               ),
