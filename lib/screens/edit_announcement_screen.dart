@@ -7,6 +7,7 @@ import 'package:firebase_auth/firebase_auth.dart';
 import 'package:image_picker/image_picker.dart';
 
 import '../utils/app_colors.dart';
+import '../utils/findit_cities.dart';
 
 class EditAnnouncementScreen extends StatefulWidget {
   final String documentId;
@@ -28,7 +29,7 @@ class _EditAnnouncementScreenState extends State<EditAnnouncementScreen> {
 
   late TextEditingController _titleController;
   late TextEditingController _descriptionController;
-  late TextEditingController _cityController;
+  late String _city;
   late TextEditingController _locationController;
   late TextEditingController _phoneController;
 
@@ -62,9 +63,7 @@ class _EditAnnouncementScreenState extends State<EditAnnouncementScreen> {
       text: data['description']?.toString() ?? '',
     );
 
-    _cityController = TextEditingController(
-      text: data['city']?.toString() ?? '',
-    );
+    _city = data['city']?.toString() ?? '';
 
     _locationController = TextEditingController(
       text: data['location']?.toString() ?? '',
@@ -83,7 +82,6 @@ class _EditAnnouncementScreenState extends State<EditAnnouncementScreen> {
   void dispose() {
     _titleController.dispose();
     _descriptionController.dispose();
-    _cityController.dispose();
     _locationController.dispose();
     _phoneController.dispose();
     super.dispose();
@@ -159,7 +157,7 @@ class _EditAnnouncementScreenState extends State<EditAnnouncementScreen> {
       await reference.update({
         'title': _titleController.text.trim(),
         'description': _descriptionController.text.trim(),
-        'city': _cityController.text.trim(),
+        'city': _city,
         'location': _locationController.text.trim(),
         'phone': _phoneController.text.trim(),
         'type': _type,
@@ -317,19 +315,27 @@ class _EditAnnouncementScreenState extends State<EditAnnouncementScreen> {
 
             const SizedBox(height: 16),
 
-            TextFormField(
-              controller: _cityController,
+            DropdownButtonFormField<String>(
+              value: _city.isNotEmpty ? _city : null,
+              isExpanded: true,
               decoration: const InputDecoration(
                 labelText: 'Ville',
                 prefixIcon: Icon(Icons.location_city),
                 border: OutlineInputBorder(),
               ),
-              validator: (value) {
-                if (value == null || value.trim().isEmpty) {
-                  return 'Veuillez saisir une ville.';
-                }
-                return null;
+              items: [
+                ...FindItCities.all.map(
+                  (city) => DropdownMenuItem(value: city, child: Text(city)),
+                ),
+                if (_city.isNotEmpty && !FindItCities.all.contains(_city))
+                  DropdownMenuItem(value: _city, child: Text(_city)),
+              ],
+              onChanged: (value) {
+                if (value != null) setState(() => _city = value);
               },
+              validator: (value) => value == null || value.isEmpty
+                  ? 'Veuillez choisir une ville.'
+                  : null,
             ),
 
             const SizedBox(height: 16),
