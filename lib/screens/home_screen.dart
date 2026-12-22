@@ -3,6 +3,7 @@ import 'dart:convert';
 
 import 'package:flutter/material.dart';
 import 'package:cloud_firestore/cloud_firestore.dart';
+import 'package:firebase_auth/firebase_auth.dart';
 
 import '../utils/app_colors.dart';
 import '../widgets/bottom_nav_bar.dart';
@@ -10,6 +11,8 @@ import 'search_screen.dart';
 import 'publish_screen.dart';
 import 'item_details_screen.dart';
 import 'profile_screen.dart';
+import 'notifications_screen.dart';
+import 'conversations_screen.dart';
 
 class HomeScreen extends StatefulWidget {
   const HomeScreen({super.key});
@@ -73,6 +76,84 @@ class _HomeScreenState extends State<HomeScreen> {
     setState(() {
       selectedIndex = index;
     });
+  }
+
+  @override
+  void initState() {
+    super.initState();
+    _checkSmartNotifications();
+  }
+
+  Future<void> _checkSmartNotifications() async {
+    final user = FirebaseAuth.instance.currentUser;
+    if (user == null) return;
+    final firestore = FirebaseFirestore.instance;
+    final preferences = firestore.collection('users').doc(user.uid)
+        .collection('notificationPreferences').doc('current');
+    try {
+      final now = DateTime.now();
+      final preferenceSnapshot = await preferences.get();
+      if (!preferenceSnapshot.exists) {
+        await preferences.set({
+          'categories': categories.sublist(1),
+          'city': '',
+          'lastCheckedAt': Timestamp.fromDate(now),
+          'updatedAt': FieldValue.serverTimestamp(),
+        });
+        return;
+      }
+
+      final preferenceData = preferenceSnapshot.data() ?? {};
+      final rawCategories = preferenceData['categories'];
+      final selectedCategories = rawCategories is List
+          ? rawCategories.map((value) => value.toString()).toSet()
+          : categories.sublist(1).toSet();
+      final selectedCity = preferenceData['city']?.toString().trim() ?? '';
+      final lastChecked = preferenceData['lastCheckedAt'];
+      final since = lastChecked is Timestamp ? lastChecked : Timestamp.fromDate(now);
+
+      final announcements = await firestore.collection('announcements')
+          .where('createdAt', isGreaterThan: since)
+          .orderBy('createdAt')
+          .limit(100)
+          .get();
+
+      final notifications = firestore.collection('users').doc(user.uid).collection('notifications');
+      for (final announcement in announcements.docs) {
+        final data = announcement.data();
+        if (data['userId'] == user.uid) continue;
+        final category = data['category']?.toString() ?? '';
+        final city = data['city']?.toString().trim() ?? '';
+        if (!selectedCategories.contains(category)) continue;
+        if (selectedCity.isNotEmpty && selectedCity.toLowerCase() != city.toLowerCase()) continue;
+
+        final notification = notifications.doc(announcement.id);
+        final existing = await notification.get();
+        if (existing.exists) continue;
+        await notification.set({
+          'announcementId': announcement.id,
+          'title': data['title']?.toString() ?? 'Nouvelle annonce',
+          'type': data['type']?.toString() ?? 'Annonce',
+          'category': category,
+          'city': city,
+          'location': data['location']?.toString() ?? '',
+          'description': data['description']?.toString() ?? '',
+          'phone': data['phone']?.toString() ?? '',
+          'photoBase64': data['photoBase64']?.toString() ?? '',
+          'ownerId': data['userId']?.toString() ?? '',
+          'ownerName': data['userName']?.toString() ?? 'Utilisateur FindIt',
+          'announcementCreatedAt': data['createdAt'],
+          'isRead': false,
+          'createdAt': FieldValue.serverTimestamp(),
+        });
+      }
+
+      await preferences.set({
+        'lastCheckedAt': FieldValue.serverTimestamp(),
+      }, SetOptions(merge: true));
+    } catch (error) {
+      debugPrint('Smart notifications check failed: $error');
+    }
   }
 
   @override
@@ -143,21 +224,46 @@ class _HomeScreenState extends State<HomeScreen> {
                       ),
                     ),
                     const Spacer(),
-                    IconButton(
-                      onPressed: () {
-                        setState(() {
-                          selectedIndex = 3;
-                        });
+                    StreamBuilder<QuerySnapshot<Map<String, dynamic>>>(
+                      stream: FirebaseAuth.instance.currentUser == null
+                          ? null
+                          : FirebaseFirestore.instance
+                              .collection('users')
+                              .doc(FirebaseAuth.instance.currentUser!.uid)
+                              .collection('notifications')
+                              .where('isRead', isEqualTo: false)
+                              .snapshots(),
+                      builder: (context, snapshot) {
+                        final unread = snapshot.data?.docs.length ?? 0;
+                        return IconButton(
+                          tooltip: 'Notifications',
+                          onPressed: () => Navigator.push(context, MaterialPageRoute(builder: (_) => const NotificationsScreen())),
+                          style: IconButton.styleFrom(backgroundColor: Colors.white, padding: const EdgeInsets.all(11)),
+                          icon: Stack(clipBehavior: Clip.none, children: [
+                            const Icon(Icons.notifications_none_rounded, color: AppColors.primary, size: 25),
+                            if (unread > 0) Positioned(right: -5, top: -5, child: Container(
+                              constraints: const BoxConstraints(minWidth: 16, minHeight: 16),
+                              padding: const EdgeInsets.symmetric(horizontal: 4),
+                              decoration: const BoxDecoration(color: AppColors.accent, shape: BoxShape.circle),
+                              child: Center(child: Text(unread > 9 ? '9+' : unread.toString(), style: const TextStyle(color: Colors.white, fontSize: 9, fontWeight: FontWeight.w800))),
+                            )),
+                          ]),
+                        );
                       },
-                      style: IconButton.styleFrom(
-                        backgroundColor: Colors.white,
-                        padding: const EdgeInsets.all(11),
-                      ),
-                      icon: const Icon(
-                        Icons.person_outline,
-                        color: AppColors.primary,
-                        size: 25,
-                      ),
+                    ),
+                    const SizedBox(width: 3),
+                    IconButton(
+                      tooltip: 'Messages',
+                      onPressed: () => Navigator.push(context, MaterialPageRoute(builder: (_) => const ConversationsScreen())),
+                      style: IconButton.styleFrom(backgroundColor: Colors.white, padding: const EdgeInsets.all(11)),
+                      icon: const Icon(Icons.chat_bubble_outline_rounded, color: AppColors.primary, size: 23),
+                    ),
+                    const SizedBox(width: 3),
+                    IconButton(
+                      tooltip: 'Profil',
+                      onPressed: () => setState(() => selectedIndex = 3),
+                      style: IconButton.styleFrom(backgroundColor: Colors.white, padding: const EdgeInsets.all(11)),
+                      icon: const Icon(Icons.person_outline, color: AppColors.primary, size: 25),
                     ),
                   ],
                 ),
@@ -681,6 +787,9 @@ class _HomeScreenState extends State<HomeScreen> {
                               typeColor: typeColor,
                               photoBase64: photoBase64,
                               phone: phone,
+                              announcementId: filteredDocuments[index].id,
+                              ownerId: data['userId']?.toString() ?? '',
+                              ownerName: data['userName']?.toString() ?? 'Utilisateur FindIt',
                             ),
                           ),
                         );
